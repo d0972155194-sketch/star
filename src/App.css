@@ -1,0 +1,592 @@
+/* src/App.css */
+
+/* 1. 定義品牌色彩與全域變數 */
+:root {
+  --primary-color: #0B2545;    /* 品牌主色：專業深藍 */
+  --secondary-color: #134074;  /* 輔助深藍 */
+  --accent-green: #8DA9C4;     /* 點綴色（暫定） */
+  --text-color: #333333;       /* 內文深灰 */
+  --bg-light: #EEF4F8;         /* 區塊淡灰背景 */
+  --header-height: 70px;
+}
+
+/* 2. 基本重設 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* 讓點擊導覽列時有平滑捲動的效果 */
+}
+
+body {
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-color);
+  background-color: #ffffff;
+  line-height: 1.6;
+  padding-top: var(--header-height); /* 預留空間給固定在頂部的 Header */
+}
+
+/* 3. Sticky Header 導覽列樣式 */
+header {
+  position: fixed; /* 固定在螢幕頂部 */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.85); /* 半透明白底 */
+  backdrop-filter: blur(10px); /* 現代毛玻璃模糊特效 */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 1000; /* 確保導覽列永遠在最上層 */
+  
+  /* 運用 Flexbox 讓 Logo 在左、選單在右 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px; 
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  gap: 24px; /* 選單項目之間的間距 */
+}
+
+nav a {
+  text-decoration: none;
+  color: #666666;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: var(--primary-color); /* 滑鼠懸停時變成主色深藍 */
+}
+
+/* 4. 基礎區塊樣式（暫時保留，方便識別） */
+section {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px dashed #e0e0e0;
+}
+/* --- Step 5: Hero Banner 主視覺區樣式 --- */
+
+/* 修正點擊導覽列捲動時，標題被 Fixed Header 遮擋的問題 */
+section {
+  scroll-margin-top: var(--header-height);
+}
+
+#hero {
+  min-height: 75vh; /* 讓主視覺區佔據螢幕高度的 75% */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* 文字靠左對齊，符合現代簡約風 */
+  
+  /* 使用藍圖中定義的深藍色系做質感漸層 */
+  background: linear-gradient(135deg, #0B2545 0%, #134074 100%);
+  color: #ffffff;
+  padding: 80px 60px;
+  max-width: 100%; /* 讓背景滿版 */
+  position: relative;
+}
+
+.hero-tag {
+  color: #8DA9C4; /* 亮色輔助色，突顯品牌定位 */
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+#hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: #e0e0e0;
+  max-width: 700px; /* 限制寬度，方便舒適閱讀 */
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* 現代化行動呼籲 (CTA) 按鈕設計 */
+.cta-button {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--primary-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #EEF4F8;
+  transform: translateY(-2px); /* 輕微懸浮感 */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+/* --- Step 6: About 關於我區塊樣式 --- */
+
+.about-container {
+  display: flex;
+  gap: 60px; /* 左右兩欄的間距 */
+  margin-top: 40px;
+  align-items: flex-start;
+}
+
+/* 左欄：品牌引言與定位說明 */
+.about-left {
+  flex: 1; /* 佔用 50% 寬度 */
+}
+
+.about-left h3 {
+  font-size: 1.6rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.about-left p {
+  font-size: 1.05rem;
+  color: #555555;
+  line-height: 1.8;
+}
+
+/* 右欄：核心優勢清單 */
+.about-right {
+  flex: 1; /* 佔用 50% 寬度 */
+  background-color: var(--bg-light); /* 使用淡灰背景增加層次感 */
+  padding: 30px;
+  border-radius: 6px;
+}
+
+.about-right h4 {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+}
+
+.about-right ul {
+  list-style: none; /* 移除預設圓點 */
+}
+
+.about-right li {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 24px;
+  color: #444444;
+}
+
+/* 使用 CSS 幫清單加上漂亮的自訂藍色小方塊 */
+.about-right li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+}
+
+.about-right li strong {
+  color: var(--primary-color);
+}
+/* --- Step 7: Courses 課程區塊樣式 --- */
+
+/* 卡片容器：橫向排列 */
+.courses-grid {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* 單張卡片基礎樣式 */
+.course-card {
+  flex: 1; /* 讓三張卡片平分寬度，保持等寬 */
+  background-color: #ffffff;
+  border: 1px solid #eef4f8;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02); /* 極輕微陰影，保持簡約高雅 */
+  transition: all 0.3s ease; /* 動畫平滑過渡 */
+}
+
+/* 滑鼠懸停特效：卡片往上浮起，陰影加深 */
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(11, 37, 69, 0.1); /* 使用主色調的淡陰影 */
+  border-color: var(--accent-green);
+}
+
+/* 課程分類標籤 */
+.course-badge {
+  display: inline-block;
+  background-color: var(--bg-light);
+  color: var(--secondary-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.course-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.course-card p {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.6;
+}
+/* --- Step 8: Articles 文章區塊樣式 --- */
+
+.article-list {
+  margin-top: 30px;
+}
+
+.article-item {
+  display: flex;
+  align-items: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+/* 滑鼠懸停時背景稍微變淡灰，文字變深藍色 */
+.article-item:hover {
+  background-color: var(--bg-light);
+  padding-left: 20px; /* 輕微向右位移，增加動態感 */
+}
+
+.article-date {
+  font-size: 0.9rem;
+  color: #999999;
+  min-width: 110px; /* 固定日期寬度確保對齊 */
+}
+
+.article-category {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  font-weight: 600;
+  min-width: 130px; /* 固定分類寬度確保對齊 */
+}
+
+.article-title {
+  font-size: 1.05rem;
+  color: var(--text-color);
+  font-weight: 500;
+  flex: 1;
+}
+
+.article-item:hover .article-title {
+  color: var(--primary-color);
+}
+/* --- Step 9: Resources 資源區塊樣式 --- */
+
+/* 網格容器：設定為兩欄等寬 */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 劃分為 2 欄，各佔 50% 寬度 */
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.resource-item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0; /* 簡約細邊框 */
+  padding: 30px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 讓內容與下載連結拉開距離 */
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+/* 滑鼠懸停時轉為溫和的深藍色外框，並帶來輕微陰影 */
+.resource-item:hover {
+  border-color: var(--secondary-color);
+  box-shadow: 0 4px 12px rgba(19, 64, 116, 0.08);
+}
+
+.resource-type {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  background-color: rgba(19, 64, 116, 0.08);
+  padding: 2px 10px;
+  border-radius: 2px;
+  align-self: flex-start; /* 讓標籤寬度隨文字長度自適應 */
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.resource-item h3 {
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.resource-item p {
+  font-size: 0.95rem;
+  color: #666666;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.download-link {
+  font-size: 0.95rem;
+  color: var(--secondary-color);
+  font-weight: 600;
+  text-align: right; /* 靠右對齊增加畫面層次 */
+  transition: transform 0.2s ease;
+}
+
+/* 懸停時讓箭頭往右微動，引導點擊 */
+.resource-item:hover .download-link {
+  color: var(--primary-color);
+  transform: translateX(4px);
+}
+/* --- Step 10: Results 成果案例區塊樣式 --- */
+
+.results-grid {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.result-card {
+  flex: 1; /* 等寬排列 */
+  background-color: #ffffff;
+  border: 1px solid #eef4f8;
+  border-radius: 6px;
+  padding: 40px 30px;
+  text-align: center; /* 讓內容全面居中，突顯數據 */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-4px); /* 輕微懸浮感 */
+}
+
+/* 巨大數據指標樣式 */
+.result-stat {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--primary-color); /* 使用專業深藍色 */
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.result-card h3 {
+  font-size: 1.15rem;
+  color: var(--secondary-color);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.result-card p {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.6;
+}
+/* --- Step 11: Contact & Footer 區塊樣式 --- */
+
+#contact {
+  background-color: var(--bg-light); /* 使用淡灰背景將聯絡區塊與前方做出區隔 */
+  max-width: 100%; /* 讓背景滿版 */
+  padding: 80px 40px;
+}
+
+.contact-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center; /* 內容居中，營造誠懇邀請的氛圍 */
+}
+
+.contact-subtitle {
+  font-size: 1.1rem;
+  color: #555555;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* 按鈕排列容器 */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap; /* 當螢幕不夠寬時自動換行 */
+}
+
+/* 基礎社群按鈕樣式（帶外框的極簡設計） */
+.contact-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--secondary-color);
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.contact-btn:hover {
+  background-color: var(--secondary-color);
+  color: #ffffff; /* 懸停時填滿顏色 */
+}
+
+/* 強調 Email 按鈕（實心深藍） */
+.contact-btn.email-btn {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.contact-btn.email-btn:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+/* Footer 頁尾樣式 */
+.site-footer {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+  color: #888888;
+}
+/* --- Step 12: 基本 RWD 行動裝置排版調整 --- */
+
+/* 當螢幕寬度小於或等於 768px 時，以下設定會自動生效 */
+@media (max-width: 768px) {
+  
+  /* 1. 全域調整：縮小外距與內距，讓小螢幕不留過多白邊 */
+  body {
+    padding-top: var(--header-height);
+  }
+  
+  section {
+    padding: 60px 20px; /* 手機版上下內距縮小 */
+  }
+
+  /* 2. Header 導覽列調整 */
+  header {
+    padding: 0 20px;
+    flex-direction: column; /* 手機版讓 Logo 在上、選單在下 */
+    justify-content: center;
+    height: auto;
+    padding: 15px 10px;
+  }
+  
+  :root {
+    --header-height: 100px; /* 因為 header 變高，調整 body 的預留空間 */
+  }
+
+  nav {
+    margin-top: 10px;
+    gap: 12px; /* 縮小選單項目間距 */
+    flex-wrap: wrap; /* 如果項目太多自動換行 */
+    justify-content: center;
+  }
+  
+  nav a {
+    font-size: 0.85rem; /* 字體微縮 */
+  }
+
+  /* 3. Hero 主視覺區調整 */
+  #hero {
+    padding: 60px 20px;
+    min-height: auto;
+  }
+
+  #hero h1 {
+    font-size: 2rem; /* 縮小手機版標題字級，避免斷行尷尬 */
+    margin-bottom: 16px;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  /* 4. About 關於我調整：由左右並排轉為上下堆疊 */
+  .about-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* 5. Courses 精選課程調整：由三欄轉為單欄 */
+  .courses-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* 6. Articles 精選文章調整：讓日期與分類自動換行 */
+  .article-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .article-date, .article-category {
+    min-width: auto; /* 取消固定寬度 */
+  }
+
+  /* 7. Resources 學習資源調整：由 Grid 兩欄改為單欄 */
+  .resources-grid {
+    grid-template-columns: 1fr; /* 直接強制設定為單欄 */
+    gap: 20px;
+  }
+
+  /* 8. Results 成果案例調整：由三欄轉為單欄 */
+  .results-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .result-stat {
+    font-size: 2.2rem; /* 微調數字大小 */
+  }
+
+  /* 9. Contact 聯絡我調整 */
+  .contact-links {
+    flex-direction: column; /* 按鈕全部垂直填滿，方便手機單手點擊 */
+    width: 100%;
+  }
+  
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
